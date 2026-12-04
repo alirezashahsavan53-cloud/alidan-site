@@ -1,3 +1,5 @@
-ALIDAN PREMIUM WEBSITE
-Upload the contents of this folder (index.html, style.css, privacy.html, terms.html, support.html, assets/) to the root of your alidan-site GitHub repository, replacing the older versions when prompted. Commit changes. GitHub Pages should publish automatically.
-The CTA links currently open the ChatGPT GPT directory. Replace https://chatgpt.com/gpts in index.html and support.html with the direct share URL of your Alidan GPT if you have it.
+ALIDAN — MINIMAL PREMIUM WEBSITE
+Upload the CONTENTS of this folder to the root of your GitHub repository alidan-site.
+Replace existing files when GitHub asks. Keep the assets folder and its files.
+Then commit changes. GitHub Pages will publish automatically.
+The buttons currently point to https://chatgpt.com/gpts. Replace those URLs in index.html with the direct public GPT URL when you have it.
