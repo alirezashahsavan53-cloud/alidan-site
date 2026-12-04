@@ -1,6 +1,3 @@
-ALIDAN SITE UPGRADE
-1) Extract this ZIP.
-2) In GitHub repository alidan-site, upload the files and folders from this extracted folder.
-3) Choose Commit changes.
-4) GitHub Pages should publish the update automatically.
-5) The ChatGPT buttons currently open the GPT directory. Replace https://chatgpt.com/gpts in index.html and support.html with the direct public URL of your Alidan GPT when available.
+ALIDAN PREMIUM WEBSITE
+Upload the contents of this folder (index.html, style.css, privacy.html, terms.html, support.html, assets/) to the root of your alidan-site GitHub repository, replacing the older versions when prompted. Commit changes. GitHub Pages should publish automatically.
+The CTA links currently open the ChatGPT GPT directory. Replace https://chatgpt.com/gpts in index.html and support.html with the direct share URL of your Alidan GPT if you have it.
