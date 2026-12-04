@@ -1,88 +1,12 @@
-(() => {
-  const prompts = Array.isArray(window.ALIDAN_PROMPTS) ? window.ALIDAN_PROMPTS : [];
-  const categories = ["همه", ...new Set(prompts.map(p => p.category))];
-  const grid = document.getElementById("promptGrid");
-  const filters = document.getElementById("filters");
-  const search = document.getElementById("searchInput");
-  const count = document.getElementById("promptCount");
-  const label = document.getElementById("resultsLabel");
-  const empty = document.getElementById("emptyState");
-  const modal = document.getElementById("promptModal");
-  let activeCategory = "همه";
-  let selected = null;
-
-  const fa = n => new Intl.NumberFormat("fa-IR").format(n);
-  count.textContent = fa(prompts.length);
-
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.className = "filter" + (category === "همه" ? " active" : "");
-    button.type = "button";
-    button.textContent = category;
-    button.addEventListener("click", () => {
-      activeCategory = category;
-      filters.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button));
-      render();
-    });
-    filters.appendChild(button);
-  });
-
-  function render() {
-    const term = search.value.trim().toLocaleLowerCase("fa");
-    const list = prompts.filter(p =>
-      (activeCategory === "همه" || p.category === activeCategory) &&
-      [p.title, p.description, p.category, p.prompt].join(" ").toLocaleLowerCase("fa").includes(term)
-    );
-    grid.innerHTML = "";
-    list.forEach((p, index) => {
-      const card = document.createElement("article");
-      card.className = "prompt-card";
-      card.tabIndex = 0;
-      card.innerHTML = `<div class="card-art"><span class="art-index">ALIDAN / ${String(p.id).padStart(3,"0")}</span><span class="art-symbol">${escapeHTML(p.symbol || "✳")}</span></div><div class="card-body"><div class="card-category">${escapeHTML(p.category)}</div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description)}</p><div class="card-foot"><span>مشاهده پرامپت</span><b>↗</b></div></div>`;
-      card.addEventListener("click", () => openPrompt(p));
-      card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPrompt(p); } });
-      grid.appendChild(card);
-    });
-    empty.hidden = list.length !== 0;
-    label.textContent = activeCategory === "همه" ? "همه پرامپت‌ها" : activeCategory;
-  }
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  }
-  function openPrompt(p) {
-    selected = p;
-    document.getElementById("modalCategory").textContent = p.category;
-    document.getElementById("modalTitle").textContent = p.title;
-    document.getElementById("modalDescription").textContent = p.description;
-    document.getElementById("modalPrompt").textContent = p.prompt;
-    document.getElementById("copyStatus").textContent = "";
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-  function closeModal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-  modal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-  document.getElementById("copyButton").addEventListener("click", async () => {
-    if (!selected) return;
-    const status = document.getElementById("copyStatus");
-    try {
-      await navigator.clipboard.writeText(selected.prompt);
-      status.textContent = "پرامپت کپی شد ✓";
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = selected.prompt;
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      status.textContent = ok ? "پرامپت کپی شد ✓" : "کپی خودکار ممکن نشد؛ متن را انتخاب کن.";
-    }
-  });
-  search.addEventListener("input", render);
-  render();
-})();
+const samples=[
+{title:"تبلیغ سینمایی زعفران",category:"تبلیغات",description:"ساخت متن تبلیغاتی لوکس با تمرکز بر اصالت و هویت ایرانی.",prompt:"یک ویدیوی تبلیغاتی سینمایی برای معرفی زعفران ایرانی خلق کن؛ با لحنی اصیل، احساسی و لوکس. از کلیشه‌ها دوری کن و شروعی قدرتمند و پایانی ماندگار بنویس."},
+{title:"تصویر محصول مینیمال",category:"تصویرسازی",description:"پرامپتی برای عکاسی تبلیغاتی مینیمال و حرفه‌ای.",prompt:"Create a premium minimalist product photograph, elegant studio lighting, refined composition, realistic materials, subtle shadows, clean luxury art direction."},
+{title:"داستان برند",category:"نویسندگی",description:"تبدیل ویژگی‌های یک محصول به روایت جذاب برند.",prompt:"برای برند زیر یک روایت کوتاه و اثرگذار بنویس. لحن انسانی و معتبر باشد و ارزش واقعی محصول را بدون اغراق نشان دهد."}
+];
+let all=[...samples],active="همه";
+const $=id=>document.getElementById(id);
+function render(){let q=$("search").value.trim().toLowerCase();let shown=all.filter(x=>(active==="همه"||x.category===active)&&(`${x.title} ${x.description} ${x.category}`).toLowerCase().includes(q));$("count").textContent=shown.length+" پرامپت";$("cards").innerHTML=shown.map((x,i)=>`<article class="card"><span class="tag">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description||"")}</p><button data-copy="${i}">کپی متن پرامپت</button></article>`).join("")||"<p>پرامپتی پیدا نشد.</p>";document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{let x=shown[+b.dataset.copy];navigator.clipboard.writeText(x.prompt);b.textContent="کپی شد ✓";});}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("search").addEventListener("input",render);document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelector(".chip.active").classList.remove("active");b.classList.add("active");active=b.dataset.cat;render();});
+$("promptForm").addEventListener("submit",async e=>{e.preventDefault();const status=$("status");const cfg=window.ALIDAN_CONFIG||{};if(!window.supabase||!cfg.SUPABASE_URL||cfg.SUPABASE_URL.includes("YOUR_PROJECT")){status.textContent="برای فعال‌شدن ارسال، ابتدا اتصال امن Supabase طبق راهنمای README تنظیم شود.";return;}const file=$("image").files[0];if(file&&file.size>5*1024*1024){status.textContent="حجم تصویر باید کمتر از ۵ مگابایت باشد.";return;}status.textContent="در حال ارسال...";try{const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);let imageBase64=null;if(file){imageBase64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}const {data,error}=await client.functions.invoke("submit-prompt",{body:{password:$("password").value,title:$("title").value,category:$("category").value,description:$("description").value,prompt:$("prompt").value,image:imageBase64}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"ارسال انجام نشد");status.textContent="درخواستت با موفقیت برای بررسی ارسال شد.";e.target.reset();}catch(err){status.textContent="خطا در ارسال. تنظیمات سرویس و رمز را بررسی کن.";console.error(err);}});
+render();

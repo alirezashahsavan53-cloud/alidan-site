@@ -2,70 +2,25 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f6f3">
-<meta name="description" content="کتابخانه پرامپت‌های حرفه‌ای علیدان؛ ایده‌های آماده برای خلق محتوای بهتر با هوش مصنوعی.">
-<title>علیدان | کتابخانه پرامپت</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10101a"><title>علیدان | کتابخانه پرامپت</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#"><img src="assets/mark.svg" alt=""><span>علیدان</span><small>PROMPT LIBRARY</small></a>
-  <nav><a href="#library">کتابخانه</a><a href="#about">درباره</a></nav>
-  <a class="nav-cta" href="#library">کشف پرامپت‌ها <b>↙</b></a>
-</header>
+<header class="top"><a class="brand" href="#"><span class="mark">A</span><span>علیدان<small>کتابخانه پرامپت</small></span></a><a class="admin" href="#submit">ارسال پرامپت <b>＋</b></a></header>
 <main>
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow"><i></i> کتابخانه اختصاصی پرامپت</div>
-    <h1>فکرهای بزرگ،<br><em>با یک پرامپت شروع می‌شوند.</em></h1>
-    <p>مجموعه‌ای منتخب از پرامپت‌های کاربردی برای نوشتن، تصویرسازی، ویدئو، بازاریابی و خلاقیت. انتخاب کن، کپی کن و خلق کن.</p>
-    <a class="dark-button" href="#library">رفتن به کتابخانه <span>↓</span></a>
-    <div class="hero-note"><span>CURATED BY ALIDAN</span><span>IDEAS → PROMPTS → RESULTS</span></div>
-  </div>
-  <div class="hero-visual">
-    <div class="back-sheet"></div><div class="prompt-sheet">
-      <div class="sheet-top"><span>ALIDAN / PROMPT 001</span><b>✳</b></div>
-      <div class="sheet-title">یک ایده.<br><em>بی‌نهایت امکان.</em></div>
-      <div class="sheet-lines"><i></i><i></i><i></i></div>
-      <div class="sheet-bottom"><span>CREATIVE TOOLKIT</span><span>01 — 04</span></div>
-    </div>
-    <div class="floating-tag">✦ READY TO CREATE</div>
-  </div>
-</section>
-
-<section class="library" id="library">
-  <div class="library-heading">
-    <div><div class="eyebrow">THE PROMPT COLLECTION</div><h2>کتابخانه پرامپت‌ها</h2><p>پرامپت مناسب ایده‌ات را پیدا کن.</p></div>
-    <div class="count"><strong id="promptCount">۰</strong><span>پرامپت</span></div>
-  </div>
-  <div class="tools">
-    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجو در پرامپت‌ها..." autocomplete="off"></label>
-    <div class="filters" id="filters"></div>
-  </div>
-  <div class="results-line"><span id="resultsLabel">همه پرامپت‌ها</span><span>برای مشاهده جزئیات روی کارت کلیک کن</span></div>
-  <div class="prompt-grid" id="promptGrid"></div>
-  <div class="empty" id="emptyState" hidden>پرامپتی با این مشخصات پیدا نشد.</div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-mark"><img src="assets/mark.svg" alt=""></div>
-  <div><div class="eyebrow">ABOUT THIS LIBRARY</div><h2>پرامپت خوب،<br><em>شروع یک خروجی بهتر است.</em></h2></div>
-  <p>این کتابخانه توسط علیدان گردآوری می‌شود. پرامپت‌ها پس از انتخاب و ویرایش منتشر می‌شوند تا دسترسی به ایده‌های کاربردی، ساده و سریع باشد.</p>
-</section>
-</main>
-<footer><a class="brand" href="#"><img src="assets/mark.svg" alt=""><span>علیدان</span></a><span>کتابخانه پرامپت‌های منتخب</span><small>© 2026 ALIDAN</small></footer>
-
-<div class="modal" id="promptModal" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="close" type="button" aria-label="بستن" data-close>×</button>
-    <div class="modal-category" id="modalCategory"></div>
-    <h2 id="modalTitle"></h2>
-    <p id="modalDescription"></p>
-    <pre id="modalPrompt" dir="auto"></pre>
-    <div class="modal-actions"><button class="copy-button" id="copyButton">کپی پرامپت <span>⧉</span></button><span id="copyStatus" aria-live="polite"></span></div>
-  </section>
-</div>
-<script src="prompts.js"></script><script src="app.js"></script>
+<section class="hero"><div class="eyebrow">ALIDAN PROMPT LIBRARY</div><h1>ایده‌هایت را<br><em>به چیزی بزرگ‌تر</em> تبدیل کن.</h1><p>مجموعه‌ای منتخب از پرامپت‌های کاربردی برای خلق تصویر، ویدیو، متن و ایده‌های تازه.</p>
+<div class="search"><span>⌕</span><input id="search" placeholder="جست‌وجو میان پرامپت‌ها..." aria-label="جست‌وجو"></div>
+<div class="chips"><button class="chip active" data-cat="همه">همه</button><button class="chip" data-cat="تصویرسازی">تصویرسازی</button><button class="chip" data-cat="ویدیو">ویدیو</button><button class="chip" data-cat="نویسندگی">نویسندگی</button><button class="chip" data-cat="تبلیغات">تبلیغات</button></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2>پرامپت‌ها</h2></div><span id="count">۳ نمونه</span></div><div id="cards" class="cards"></div></section>
+<section id="submit" class="submit-section"><div class="eyebrow">CONTRIBUTE</div><h2>پرامپتت را ارسال کن</h2><p>ارسال‌ها پس از بررسی مدیر در کتابخانه منتشر می‌شوند.</p>
+<form id="promptForm" class="form">
+<label>رمز ارسال<input id="password" type="password" autocomplete="current-password" required placeholder="رمز عبور"></label>
+<label>عنوان پرامپت<input id="title" maxlength="100" required placeholder="مثلاً تبلیغ سینمایی زعفران"></label>
+<div class="two"><label>دسته‌بندی<select id="category"><option>تصویرسازی</option><option>ویدیو</option><option>نویسندگی</option><option>تبلیغات</option><option>سایر</option></select></label><label>تصویر نمونه (اختیاری)<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<label>توضیحات<textarea id="description" rows="2" maxlength="500" placeholder="توضیح کوتاه درباره کاربرد پرامپت"></textarea></label>
+<label>متن پرامپت<textarea id="prompt" rows="6" required placeholder="متن کامل پرامپت را اینجا وارد کن..."></textarea></label>
+<button class="send" type="submit">ارسال برای بررسی <span>↗</span></button><p id="status" class="status" role="status"></p>
+</form></section>
+</main><footer><span>ALIDAN © 2026</span><span>ساخته‌شده برای ایده‌های بزرگ</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
 </body></html>
