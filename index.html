@@ -1,26 +1,106 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10101a"><title>آبادگران | کتابخانه پرامپت</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf3">
+  <meta name="description" content="آبادگران؛ همراهی مطمئن برای رشد بهتر و کشاورزی پربارتر">
+  <title>آبادگران | فروش کود و نهاده‌های کشاورزی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark">A</span><span>آبادگران<small>کتابخانه پرامپت</small></span></a><a class="admin" href="#submit">ارسال پرامپت <b>＋</b></a></header>
-<main>
-<section class="hero"><div class="eyebrow">ABADGARAN PROMPT LIBRARY</div><h1>ایده‌هایت را<br><em>به چیزی بزرگ‌تر</em> تبدیل کن.</h1><p>مجموعه‌ای منتخب از پرامپت‌های کاربردی برای خلق تصویر، ویدیو، متن و ایده‌های تازه.</p>
-<div class="search"><span>⌕</span><input id="search" placeholder="جست‌وجو میان پرامپت‌ها..." aria-label="جست‌وجو"></div>
-<div class="chips"><button class="chip active" data-cat="همه">همه</button><button class="chip" data-cat="تصویرسازی">تصویرسازی</button><button class="chip" data-cat="ویدیو">ویدیو</button><button class="chip" data-cat="نویسندگی">نویسندگی</button><button class="chip" data-cat="تبلیغات">تبلیغات</button></div></section>
-<section class="section"><div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2>پرامپت‌ها</h2></div><span id="count">۳ نمونه</span></div><div id="cards" class="cards"></div></section>
-<section id="submit" class="submit-section"><div class="eyebrow">CONTRIBUTE</div><h2>پرامپتت را ارسال کن</h2><p>ارسال‌ها پس از بررسی مدیر در کتابخانه منتشر می‌شوند.</p>
-<form id="promptForm" class="form">
-<label>رمز ارسال<input id="password" type="password" autocomplete="current-password" required placeholder="رمز عبور"></label>
-<label>عنوان پرامپت<input id="title" maxlength="100" required placeholder="مثلاً تبلیغ سینمایی زعفران"></label>
-<div class="two"><label>دسته‌بندی<select id="category"><option>تصویرسازی</option><option>ویدیو</option><option>نویسندگی</option><option>تبلیغات</option><option>سایر</option></select></label><label>تصویر نمونه (اختیاری)<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
-<label>توضیحات<textarea id="description" rows="2" maxlength="500" placeholder="توضیح کوتاه درباره کاربرد پرامپت"></textarea></label>
-<label>متن پرامپت<textarea id="prompt" rows="6" required placeholder="متن کامل پرامپت را اینجا وارد کن..."></textarea></label>
-<button class="send" type="submit">ارسال برای بررسی <span>↗</span></button><p id="status" class="status" role="status"></p>
-</form></section>
-</main><footer><span>ABADGARAN © 2026</span><span>ساخته‌شده برای ایده‌های بزرگ</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
-</body></html>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="صفحه اصلی آبادگران">
+      <span class="brand-mark"><span>آ</span><i></i></span>
+      <span class="brand-name">آبادگران<small>همراه رشد و آبادانی</small></span>
+    </a>
+    <nav class="main-nav" aria-label="بخش‌های سایت">
+      <button class="nav-tab active" data-tab="fertilizers">کودها</button>
+      <button class="nav-tab" data-tab="texts">متن‌های آبادگران</button>
+    </nav>
+    <a class="header-cta" href="#contact">ارتباط با ما <span>↗</span></a>
+    <button class="mobile-menu" aria-label="باز کردن منو">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> آبادگران؛ از زمین تا زندگی</div>
+        <h1>رشدِ امروز،<br><em>آبادانیِ فردا</em></h1>
+        <p>برای زمین‌هایی که شایسته بهترین مراقبت‌اند؛ انتخابی آگاهانه برای تغذیه گیاه و همراهی در مسیر کشاورزی پربارتر.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-jump="fertilizers">مشاهده کودها <span>←</span></button>
+          <a class="secondary-btn" href="#contact">مشاوره و ارتباط</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>همراه مطمئن شما در مسیر رشد و تولید</span></div>
+      </div>
+      <div class="hero-art" aria-label="تصویر تزئینی برگ‌های سبز">
+        <div class="art-glow"></div>
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <svg class="plant-illustration" viewBox="0 0 520 560" role="img" aria-label="گیاه سبز">
+          <defs>
+            <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5d95d"/><stop offset="1" stop-color="#39834c"/></linearGradient>
+            <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5e98a"/><stop offset="1" stop-color="#65a84d"/></linearGradient>
+          </defs>
+          <path d="M259 510 C260 400 255 290 268 105" fill="none" stroke="#477f43" stroke-width="8" stroke-linecap="round"/>
+          <path d="M261 385 C204 345 160 310 116 262" fill="none" stroke="#477f43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M264 320 C319 279 365 235 405 177" fill="none" stroke="#477f43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M260 245 C215 207 190 166 185 116" fill="none" stroke="#477f43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M269 174 C306 139 328 101 326 58" fill="none" stroke="#477f43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M116 262 C61 241 51 185 78 151 C132 157 166 199 159 245 C147 262 132 267 116 262Z" fill="url(#leafA)"/>
+          <path d="M405 177 C451 138 502 158 505 208 C469 248 422 245 392 212 C391 198 396 186 405 177Z" fill="url(#leafB)"/>
+          <path d="M185 116 C158 65 185 22 230 20 C263 63 250 111 216 135 C203 133 193 127 185 116Z" fill="url(#leafA)"/>
+          <path d="M326 58 C338 8 386 -5 418 28 C411 78 374 103 333 87 C326 78 323 68 326 58Z" fill="url(#leafB)"/>
+          <path d="M268 105 C235 66 247 22 287 3 C326 30 328 77 296 108 C285 111 276 110 268 105Z" fill="url(#leafA)"/>
+          <path d="M159 245 C119 222 94 197 78 151 M392 212 C433 199 469 192 505 208 M216 135 C207 105 199 66 230 20 M333 87 C367 70 396 47 418 28" fill="none" stroke="#e5f2b0" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+          <path d="M260 510 C223 480 203 474 173 469 M260 510 C298 478 321 469 352 464" fill="none" stroke="#477f43" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="art-caption"><span class="caption-dot"></span> طبیعت، سرچشمه زندگی</div>
+        <div class="floating-leaf leaf-one">✦</div><div class="floating-leaf leaf-two">✳</div>
+      </div>
+      <div class="hero-bottom-line"><span>01</span><span></span><span>برای فردایی سبزتر</span></div>
+    </section>
+
+    <section class="content-section" id="content">
+      <div class="section-top">
+        <div><div class="eyebrow"><span></span> انتخاب آبادگران</div><h2 id="section-title">محصولات و کودها</h2><p id="section-subtitle">برای هر مرحله از رشد، انتخابی متناسب داشته باشید.</p></div>
+        <div class="section-index">A<span>/</span>01</div>
+      </div>
+      <div id="fertilizers-panel" class="tab-panel active">
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="جست‌وجوی کود..." aria-label="جست‌وجوی کودها"></div>
+          <div class="filter-pills">
+            <button class="filter active" data-filter="همه">همه محصولات</button>
+            <button class="filter" data-filter="جامد">کود جامد</button>
+            <button class="filter" data-filter="مایع">کود مایع</button>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="catalog-note">برای دریافت مشخصات، موجودی و قیمت روز هر محصول با آبادگران تماس بگیرید.</p>
+      </div>
+      <div id="texts-panel" class="tab-panel">
+        <div class="text-intro"><span class="text-symbol">آ</span><div><h3>دانش، تجربه و نگاه آبادگران</h3><p>مطالبی برای آشنایی بیشتر با مراقبت از گیاه، خاک و مسیر رشد محصولات کشاورزی.</p></div></div>
+        <div class="article-grid" id="article-grid"></div>
+      </div>
+    </section>
+
+    <section class="values">
+      <div class="value-card"><span>✳</span><h3>نگاه به آینده</h3><p>توجه به رشد پایدار و مراقبت بهتر از زمین.</p></div>
+      <div class="value-card"><span>⌁</span><h3>انتخاب آگاهانه</h3><p>اهمیت شناخت نیاز گیاه پیش از انتخاب کود.</p></div>
+      <div class="value-card"><span>❋</span><h3>همراهی و پشتیبانی</h3><p>ارتباط با ما برای دریافت راهنمایی و اطلاعات محصولات.</p></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-leaves" aria-hidden="true">❧</div>
+      <div><div class="eyebrow"><span></span> در کنار شما هستیم</div><h2>برای رشد بهتر،<br><em>با ما در ارتباط باشید.</em></h2><p>برای اطلاع از محصولات، قیمت‌ها و دریافت راهنمایی با آبادگران تماس بگیرید.</p></div>
+      <a class="contact-button" href="mailto:info@abadgaran.example">ارتباط با آبادگران <span>↗</span></a>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="#">آبادگران</a><span>همراه رشد و آبادانی</span><span>© ۲۰۲۶ آبادگران</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
