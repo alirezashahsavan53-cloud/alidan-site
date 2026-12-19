@@ -127,14 +127,45 @@ function renderArticles(){
   </article>`).join("");
 }
 function setTab(tab){
- document.body.classList.add("focused-view");
+ const home=tab==="home";
+ document.body.classList.toggle("focused-view",!home);
+ document.body.classList.toggle("home-view",home);
  document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  $("fertilizers-panel").classList.toggle("active",tab==="fertilizers");
  $("texts-panel").classList.toggle("active",tab==="texts");
- $("section-title").textContent=tab==="fertilizers"?"کودها":"متن‌های آبادگران";
+ $("content").style.display=home?"none":"";
+ $("contact").style.display=home?"none":"";
+ $("section-title").textContent=tab==="fertilizers"?"کودها":"مطالب آبادگران";
+ if(home) $("site-search").value="";
+ filterContent(home?"":$("site-search").value);
+}
+function filterContent(query){
+ const q=query.trim().toLocaleLowerCase("fa");
+ document.querySelectorAll("#product-grid .product-card").forEach(card=>{
+   card.hidden=!!q&&!card.textContent.toLocaleLowerCase("fa").includes(q);
+ });
+ document.querySelectorAll("#article-grid .article-card").forEach(card=>{
+   card.hidden=!!q&&!card.textContent.toLocaleLowerCase("fa").includes(q);
+ });
 }
 document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>{
  setTab(b.dataset.tab);
  window.scrollTo({top:0,behavior:"smooth"});
 }));
+$("site-search").addEventListener("input",e=>{
+ const query=e.target.value;
+ if(query.trim()){
+   if(!document.body.classList.contains("focused-view")) setTab("fertilizers");
+   filterContent(query);
+   const productMatches=[...document.querySelectorAll("#product-grid .product-card")].some(x=>!x.hidden);
+   const articleMatches=[...document.querySelectorAll("#article-grid .article-card")].some(x=>!x.hidden);
+   $("fertilizers-panel").classList.toggle("active",productMatches||!articleMatches);
+   $("texts-panel").classList.toggle("active",articleMatches);
+   $("section-title").textContent=productMatches&&articleMatches?"نتایج جست‌وجو":productMatches?"نتایج در کودها":"نتایج در مطالب";
+ }else if(document.body.classList.contains("focused-view")){
+   filterContent("");
+ }
+});
 renderProducts();renderArticles();
+setTab("home");
+

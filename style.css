@@ -214,3 +214,26 @@ body.focused-view .content-section{margin-top:25px;padding-top:55px}
   .site-header .main-nav{flex-direction:column;gap:5px}
   .site-header .nav-tab{min-width:132px;min-height:34px;padding:7px 10px;font-size:10px}
 }
+
+/* Three independent monochrome navigation tiles and shared working search */
+.site-header{justify-content:flex-start;gap:22px;padding-inline:30px}
+.site-header .header-brand-row{order:0}
+.site-header .main-nav{order:1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;background:transparent;border:0;border-radius:0}
+.site-header .nav-tab{min-width:94px;min-height:54px;padding:8px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #e1e6dc;border-radius:13px;background:rgba(255,255,255,.82);color:#333d34;box-shadow:0 3px 12px rgba(20,35,20,.05);font-size:11px}
+.site-header .nav-tab:hover{background:#e8f1e2;border-color:#cddfc5;color:#2d6d3e}
+.site-header .nav-tab.active{background:#4d8b50;border-color:#4d8b50;color:#fff;box-shadow:0 5px 15px rgba(56,112,60,.18)}
+.nav-emoji{font-size:19px;line-height:1;filter:grayscale(1)}
+.nav-tab.active .nav-emoji,.nav-tab:hover .nav-emoji{filter:grayscale(1)}
+.nav-search{height:54px;width:min(280px,25vw);display:flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #e1e6dc;border-radius:13px;background:rgba(255,255,255,.86);color:#596a57}
+.nav-search>span{font-size:24px;line-height:1}
+.nav-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}
+.nav-search input::placeholder{color:#8c9788}
+[hidden]{display:none!important}
+body:not(.focused-view) .content-section,body:not(.focused-view) .contact{display:none!important}
+@media(max-width:700px){
+ .site-header{height:auto;min-height:76px;padding:8px 10px;gap:10px;flex-wrap:wrap}
+ .site-header .main-nav{gap:6px;flex-wrap:wrap}
+ .site-header .nav-tab{min-width:68px;min-height:48px;padding:6px 9px;font-size:10px}
+ .nav-emoji{font-size:16px}
+ .nav-search{width:min(230px,44vw);height:48px}
+}
