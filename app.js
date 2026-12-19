@@ -132,7 +132,6 @@ function setTab(tab){
  $("fertilizers-panel").classList.toggle("active",tab==="fertilizers");
  $("texts-panel").classList.toggle("active",tab==="texts");
  $("section-title").textContent=tab==="fertilizers"?"کودها":"متن‌های آبادگران";
- $("section-index").innerHTML=tab==="fertilizers"?"A<span>/</span>01":"A<span>/</span>02";
 }
 document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>{
  setTab(b.dataset.tab);
