@@ -58,3 +58,12 @@
 .site-header .brand{order:2}
 .site-header .main-nav{order:1}
 @media(max-width:600px){.site-header{height:64px;padding-inline:9px;gap:6px}.brand{gap:7px}.brand-mark{width:35px;height:35px;border-radius:12px}.brand-name{font-size:14px}.brand-name small{font-size:8px;margin-top:3px}.main-nav{gap:1px;padding:3px}.nav-tab{padding:8px 10px;font-size:10px;white-space:nowrap}}
+
+/* Header layout: brand at the top, two independent stacked navigation tabs */
+.site-header{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:12px 26px 15px;gap:12px;border-bottom:1px solid #e8eee4;background:rgba(247,250,243,.97)}
+.header-brand-row{width:100%;display:flex;justify-content:flex-start;align-items:center}
+.site-header .brand{order:0;flex-direction:row;align-self:flex-start}
+.site-header .main-nav{order:1;align-self:flex-start;display:flex;flex-direction:column;align-items:stretch;gap:7px;background:transparent;padding:0;border-radius:0;width:190px}
+.site-header .nav-tab{width:100%;min-height:43px;text-align:right;padding:11px 17px;border-radius:13px;background:#edf2e8;color:#647263;box-shadow:none}
+.site-header .nav-tab.active{background:#fff;color:var(--green);box-shadow:0 3px 12px #203c2110;font-weight:800;border:1px solid #e5ecdf}
+@media(max-width:600px){.site-header{padding:10px 14px 13px;gap:10px}.header-brand-row{justify-content:flex-start}.site-header .main-nav{width:100%;max-width:220px;gap:6px}.site-header .nav-tab{min-height:40px;padding:10px 15px;font-size:11px}}
