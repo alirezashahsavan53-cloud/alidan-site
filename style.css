@@ -165,3 +165,52 @@ body.focused-view .content-section{margin-top:25px;padding-top:55px}
  .site-header .main-nav{gap:2px;padding:3px}
  .site-header .nav-tab{min-height:37px;padding:7px 10px;font-size:10px}
 }
+
+
+/* Navigation states: matte white by default, soft green on hover, green when selected */
+.site-header{
+  justify-content:flex-start;
+  gap:18px;
+  background:rgba(247,250,243,.94);
+  border-bottom:1px solid rgba(220,231,214,.8);
+}
+.site-header .header-brand-row{order:0}
+.site-header .main-nav{
+  order:1;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.site-header .nav-tab{
+  min-width:170px;
+  min-height:40px;
+  padding:9px 18px;
+  border:1px solid rgba(224,232,219,.9);
+  border-radius:12px;
+  background:rgba(255,255,255,.78);
+  color:#53634f;
+  box-shadow:0 2px 8px rgba(32,60,33,.035);
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.site-header .nav-tab:hover{
+  background:#e7f2df;
+  border-color:#d4e6c8;
+  color:#326b3d;
+}
+.site-header .nav-tab.active{
+  background:#4d8b50;
+  border-color:#4d8b50;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(56,112,60,.18);
+}
+.site-header .nav-tab.active:hover{background:#438247;border-color:#438247;color:#fff}
+@media(max-width:600px){
+  .site-header{height:auto;min-height:72px;padding:8px 12px;gap:10px}
+  .site-header .main-nav{flex-direction:column;gap:5px}
+  .site-header .nav-tab{min-width:132px;min-height:34px;padding:7px 10px;font-size:10px}
+}
