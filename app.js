@@ -127,11 +127,15 @@ function renderArticles(){
   </article>`).join("");
 }
 function setTab(tab){
+ document.body.classList.add("focused-view");
  document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  $("fertilizers-panel").classList.toggle("active",tab==="fertilizers");
  $("texts-panel").classList.toggle("active",tab==="texts");
  $("section-title").textContent=tab==="fertilizers"?"کودها":"متن‌های آبادگران";
  $("section-index").innerHTML=tab==="fertilizers"?"A<span>/</span>01":"A<span>/</span>02";
 }
-document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>{setTab(b.dataset.tab);document.getElementById("content").scrollIntoView({behavior:"smooth"});}));
+document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>{
+ setTab(b.dataset.tab);
+ window.scrollTo({top:0,behavior:"smooth"});
+}));
 renderProducts();renderArticles();
