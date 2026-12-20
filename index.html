@@ -81,5 +81,43 @@
   </main>
   <footer><a class="footer-brand" href="#">آبادگران</a><span>© ۲۰۲۶</span></footer>
   <script src="app.js"></script>
+
+  <div class="site-music-player" dir="rtl">
+    <audio id="abadgaran-site-music" src="assets/abadgaran-calm-piano.wav" loop preload="metadata"></audio>
+    <button id="abadgaran-music-toggle" type="button" aria-label="پخش موسیقی آرام سایت" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="abadgaran-music-label">پخش موسیقی آرام</span>
+    </button>
+  </div>
+  <script>
+    (() => {
+      const audio = document.getElementById('abadgaran-site-music');
+      const button = document.getElementById('abadgaran-music-toggle');
+      const label = document.getElementById('abadgaran-music-label');
+      if (!audio || !button || !label) return;
+      button.addEventListener('click', async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            label.textContent = 'توقف موسیقی';
+            button.setAttribute('aria-pressed', 'true');
+            button.setAttribute('aria-label', 'توقف موسیقی آرام سایت');
+          } catch (e) {
+            label.textContent = 'پخش موسیقی ممکن نشد';
+          }
+        } else {
+          audio.pause();
+          label.textContent = 'پخش موسیقی آرام';
+          button.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-label', 'پخش موسیقی آرام سایت');
+        }
+      });
+      audio.addEventListener('ended', () => {
+        label.textContent = 'پخش موسیقی آرام';
+        button.setAttribute('aria-pressed', 'false');
+      });
+    })();
+  </script>
+
 </body>
 </html>

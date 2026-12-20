@@ -237,3 +237,160 @@ body:not(.focused-view) .content-section,body:not(.focused-view) .contact{displa
  .nav-emoji{font-size:16px}
  .nav-search{width:min(230px,44vw);height:48px}
 }
+
+
+
+/* ===== Abadgaran responsive mobile refinements ===== */
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+button, input, textarea, select {
+  font: inherit;
+}
+@media (max-width: 768px) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  body {
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: right;
+  }
+  main, header, footer, section, nav, .container, .wrapper, .content,
+  .products, .articles, .product-grid, .article-grid {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .container, .wrapper, main {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* Center navigation tabs and allow wrapping instead of pushing them off-screen. */
+  nav, .tabs, .tab-bar, .nav-tabs, .navigation, .menu, .nav-links {
+    justify-content: center !important;
+    align-items: center;
+    flex-wrap: wrap !important;
+    gap: 9px;
+    text-align: center;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  nav a, .tabs a, .tab-bar a, .nav-tabs a, .navigation a,
+  .menu a, .nav-links a, .tab, .tab-button {
+    text-align: center !important;
+    white-space: normal;
+    max-width: 100%;
+  }
+  /* Keep Persian copy consistently right-to-left and readable. */
+  p, li, article, .description, .product-description, .article-content,
+  .feature-list, .product-info, .article-card, .product-card {
+    direction: rtl;
+    text-align: right;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  p, li, .description, .product-description, .article-content {
+    font-size: 17px;
+    line-height: 2;
+  }
+  h1 { font-size: clamp(25px, 7vw, 34px); line-height: 1.5; }
+  h2 { font-size: clamp(22px, 6vw, 29px); line-height: 1.55; }
+  h3 { font-size: clamp(20px, 5.2vw, 25px); line-height: 1.6; }
+  h4 { font-size: 18px; line-height: 1.7; }
+  .product-grid, .article-grid, .products, .articles {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px;
+  }
+  .product-card, .article-card, .card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .product-card img, .article-card img, .card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .feature-list {
+    padding-right: 22px;
+    padding-left: 0;
+  }
+  input, textarea, select {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  button {
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  body { font-size: 17px; }
+  .container, .wrapper, main {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  nav, .tabs, .tab-bar, .nav-tabs, .navigation, .menu, .nav-links {
+    gap: 7px;
+  }
+  nav a, .tabs a, .tab-bar a, .nav-tabs a, .navigation a,
+  .menu a, .nav-links a, .tab, .tab-button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* Accessible, optional ambient music control */
+.site-music-player {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  direction: rtl;
+}
+#abadgaran-music-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  padding: 11px 16px;
+  background: #245b35;
+  color: #fff;
+  box-shadow: 0 5px 18px rgba(20,55,30,.22);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#abadgaran-music-toggle:hover { background: #1b482a; }
+#abadgaran-music-toggle:focus-visible {
+  outline: 3px solid #e6c86e;
+  outline-offset: 3px;
+}
+#abadgaran-music-toggle .music-icon { font-size: 19px; line-height: 1; }
+@media (max-width: 480px) {
+  .site-music-player { left: 12px; bottom: 12px; }
+  #abadgaran-music-toggle { padding: 10px 13px; font-size: 13px; }
+}
